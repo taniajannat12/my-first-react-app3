@@ -5,10 +5,8 @@ import { Suspense,useState } from 'react';
 import Nabver from './Components/Nabver'
 import Banner from './Components/Banner'
 import Card from './Components/Card'
+import Checkout from './Components/Checkout';
 import Footer from './Components/Footer'
-
-
-
 
 
 
@@ -46,10 +44,10 @@ const [Cart,setCart]=useState([]);
 
 </div>
 <Suspense fallback={<h1>Loading...</h1>}>
-{activeTab==='Products' && <Card modelPromise={modelPromise}> Cart={Cart} setCart={setCart}</Card> }
+{activeTab==='Products' && <Card modelPromise={modelPromise} Cart={Cart} setCart={setCart} />}
 </Suspense>
 
-{activeTab=='cart' && <Cart Cart={Cart} setCart={setCart}></Cart>}
+{activeTab=='cart' && <Checkout Cart={Cart} setCart={setCart}></Checkout>}
 
 
 

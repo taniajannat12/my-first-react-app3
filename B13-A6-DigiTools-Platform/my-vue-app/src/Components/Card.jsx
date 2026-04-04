@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
  import {use} from 'react';
-const Card = ({modelPromise}) => {
+const Card = ({modelPromise,Cart,setCart}) => {
     const models=use(modelPromise)
     console.log(models);
 
 
     const [confirm,setConfirm]=useState(null);
-    const handleConfirm=(id)=>{
-        setConfirm(id);
+    const handleConfirm=(item)=>{
+        setConfirm(item.id);
+        setCart([...Cart,item])
     }
     return (
         <div>
@@ -51,7 +52,7 @@ const Card = ({modelPromise}) => {
                             ))}
                         </ul>
 
-                        <button onClick={()=>handleConfirm(item.id)} className="w-full py-4 bg-blue-500 text-white font-semibold rounded-2xl ">
+                        <button onClick={()=>handleConfirm(item)} className="w-full py-4 bg-blue-500 text-white font-semibold rounded-2xl ">
                             {confirm===item.id? "Confirmed":"Buy Now"}
                            
                         </button>
